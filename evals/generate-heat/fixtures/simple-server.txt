@@ -1,0 +1,1 @@
+Create a server with a port with fixed ip 192.168.24.100 and a 20 gb volume

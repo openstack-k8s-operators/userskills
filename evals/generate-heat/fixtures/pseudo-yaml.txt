@@ -1,0 +1,11 @@
+nova server:
+  name: my-web-server
+  flavor: m1.medium
+  image: centos9
+  network port:
+    fixed ip: 192.168.24.100
+    security group:
+      - ssh (port 22)
+      - http (port 80)
+  cinder volume:
+    size: 20

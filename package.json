@@ -1,0 +1,39 @@
+{
+  "name": "openstack-k8s-operators-userskills",
+  "version": "0.2.0",
+  "description": "OpenStack user and administrator AI tools for openstack-k8s-operators deployments.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"No tests yet\" && exit 0",
+    "lint": "echo \"No linting configured yet\" && exit 0",
+    "format": "echo \"No formatting configured yet\" && exit 0",
+    "build": "echo \"No build step required\" && exit 0",
+    "install:claude": "./scripts/install.sh --claude-code",
+    "install:opencode": "./scripts/install.sh --opencode",
+    "check": "./scripts/install.sh --check"
+  },
+  "keywords": [
+    "openstack-k8s-operators",
+    "operators",
+    "debugging",
+    "kubernetes",
+    "openstack",
+    "claude-code",
+    "plugin"
+  ],
+  "author": "openstack-k8s-operators Development Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.161"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/openstack-k8s-operators/userskills.git"
+  },
+  "bugs": {
+    "url": "https://github.com/openstack-k8s-operators/userskills/issues"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

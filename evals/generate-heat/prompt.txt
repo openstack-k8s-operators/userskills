@@ -1,0 +1,3 @@
+/generate-heat
+
+{{user_input}}

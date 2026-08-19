@@ -1,0 +1,86 @@
+description: "Evals for /generate-heat skill"
+
+prompts:
+  - id: file://prompt.txt
+    label: natural-language
+
+providers:
+  - id: anthropic:claude-agent-sdk
+    label: claude-code
+    prompts:
+      - natural-language
+    config:
+      model: claude-sonnet-4-6
+      working_dir: ../../
+      plugins:
+        - type: local
+          path: ../../
+      skills:
+        - edpm-ai-tools:generate-heat
+      append_allowed_tools: ["Skill", "Read", "Bash", "Grep", "Glob"]
+      permission_mode: auto
+      max_turns: 35
+      max_budget_usd: 3.00
+      ask_user_question:
+        behavior: first_option
+
+defaultTest:
+  options:
+    disableVarExpansion: true
+
+tests:
+  # --- Smoke: structural output checks ---
+  - description: "smoke/output-format-simple-server"
+    vars:
+      user_input: file://fixtures/simple-server.txt
+    assert:
+      - type: python
+        threshold: 0.4
+        value: file://graders/output_format.py
+      - type: latency
+        threshold: 900000
+
+  - description: "smoke/output-format-pseudo-yaml"
+    vars:
+      user_input: file://fixtures/pseudo-yaml.txt
+    assert:
+      - type: python
+        threshold: 0.4
+        value: file://graders/output_format.py
+      - type: latency
+        threshold: 900000
+
+  - description: "smoke/output-format-complex-stack"
+    vars:
+      user_input: file://fixtures/complex-stack.txt
+    assert:
+      - type: python
+        threshold: 0.4
+        value: file://graders/output_format.py
+      - type: latency
+        threshold: 900000
+
+  # --- Standard: template quality checks ---
+  - description: "standard/template-quality-simple-server"
+    vars:
+      user_input: file://fixtures/simple-server.txt
+    assert:
+      - type: python
+        threshold: 0.5
+        value: file://graders/template_quality.py
+
+  - description: "standard/template-quality-pseudo-yaml"
+    vars:
+      user_input: file://fixtures/pseudo-yaml.txt
+    assert:
+      - type: python
+        threshold: 0.5
+        value: file://graders/template_quality.py
+
+  - description: "standard/template-quality-complex-stack"
+    vars:
+      user_input: file://fixtures/complex-stack.txt
+    assert:
+      - type: python
+        threshold: 0.5
+        value: file://graders/template_quality.py

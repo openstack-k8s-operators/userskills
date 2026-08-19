@@ -1,0 +1,1 @@
+Create a 3-tier application with a web server, app server, and database server. Each on its own subnet behind a router connected to the external network. The web server needs a floating IP. The database server needs a 50GB volume.
