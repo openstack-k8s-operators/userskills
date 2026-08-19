@@ -184,9 +184,9 @@ OS::Nova::Server or OS::Neutron::Port -- unless the user requests it.
 13. **Add inline YAML comments** explaining non-obvious choices. Do not
    over-comment obvious lines.
 
-14. **Use ResourceGroups for multiple identical resources**, and consider using
+14. **Use ResourceGroups for multiple identical resources.** Use
     OS::Heat::ResourceGroup with `count` and `%index%` for naming, or create
-    individual resources if they need different configurations
+    individual resources when they need different configurations.
 
 15. **Be conservative with security groups.** Only open ports the user
    requested. If no ports are specified, allow SSH (22) only as a
